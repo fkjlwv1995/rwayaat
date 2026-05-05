@@ -1,0 +1,28 @@
+importScripts('https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js');
+importScripts('https://www.gstatic.com/firebasejs/8.10.1/firebase-messaging.js');
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDKswYmhvQPDxkxv4DWdp_yr64d09gaFhk",
+    authDomain: "rwayaat-1f1b4.firebaseapp.com",
+    projectId: "rwayaat-1f1b4",
+    storageBucket: "rwayaat-1f1b4.firebasestorage.app",
+    messagingSenderId: "966163900413",
+    appId: "1:966163900413:web:572224ac80bb9971429b94",
+    measurementId: "G-6B0MTJ5N8Z"
+};
+
+// تهيئة فيربيز
+firebase.initializeApp(firebaseConfig);
+const messaging = firebase.messaging();
+
+// التعامل مع الإشعارات لما تكون المتصفح في الخلفية
+messaging.onBackgroundMessage(function(payload) {
+    console.log('[firebase-messaging-sw.js] Received background message ', payload);
+    const notificationTitle = payload.notification.title;
+    const notificationOptions = {
+        body: payload.notification.body,
+        icon: payload.notification.image || 'https://www.rwayaat.com/favicon.ico' // أيقونة افتراضية لموقعك
+    };
+
+    self.registration.showNotification(notificationTitle, notificationOptions);
+});
